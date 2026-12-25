@@ -807,11 +807,24 @@ const STYLES = [
 /* ↓↓↓ Productos reales: cada color y cada diseño.
    Si la hoja de Google está conectada, la lista sale de la pestaña "Inventario" y esta queda solo de respaldo. */
 const CODE_REFS = [
-  {id:'baggy-carpenter-azul', style:'baggy', name:'Baggy Carpenter Azul Clásico', color:'#7f97b3', price:139900, sizes:T('28','30','32','34'),
-   desc:'Baggy tipo carpenter en azul clásico de denim, con un lavado desgastado que le da carácter desde el primer día. Trae los detalles del pantalón de trabajo de siempre: bolsillo lateral y tira martillera en la pierna. Bota ancha y caída suelta de la cadera al tobillo; con una camiseta boxy o un hoodie oversize, el fit está listo.'},
+  {id:'carpenter-001', style:'baggy', name:'Carpenter 001 · Azul Claro', color:'#9fb2c4', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy tipo carpenter en azul claro con lavado desgastado. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta de la cadera al tobillo.'},
+  {id:'carpenter-002', style:'baggy', name:'Carpenter 002 · Gris Ratón', color:'#7d8087', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy tipo carpenter en gris ratón con lavado desgastado. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
+  {id:'carpenter-003', style:'baggy', name:'Carpenter 003 · Gris Oscuro', color:'#3b3f47', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy tipo carpenter en gris oscuro con lavado suave en muslos. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
+  {id:'carpenter-004', style:'baggy', name:'Carpenter 004 · Negro con Rayas', color:'#3a3436', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy tipo carpenter negro con lavado rayado en muslos y bota que le da un tono café. Tira martillera y bolsillo lateral, bota ancha y caída suelta.'},
+  {id:'carpenter-005', style:'baggy', name:'Carpenter 005 · Beige', color:'#a8834f', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy tipo carpenter en beige con costuras en contraste. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
 ];
+/* Modelos que ya no se muestran aunque sigan en la hoja */
+const RETIRED = ['baggy-carpenter-azul'];
 
-const REFS = (window.SHEET_REFS || CODE_REFS).map(r => r.style === 'accesorios'
+/* La hoja manda (precio, tallas, unidades); lo que está aquí y aún no está en la hoja también se muestra. */
+const MERGED = (() => { const sh = window.SHEET_REFS || [], ids = new Set(sh.map(r => r.id));
+  return [...sh.map(r => ({...(CODE_REFS.find(c => c.id === r.id) || {}), ...r})), ...CODE_REFS.filter(c => !ids.has(c.id))].filter(r => !RETIRED.includes(r.id)); })();
+const REFS = MERGED.map(r => r.style === 'accesorios'
   ? {icon:'g-acc', color:'#333', ...r, style:undefined, type:'accesorios', sizes:r.sizes && r.sizes.length ? r.sizes : T('Única')}
   : r);
 const styleOf = id => STYLES.find(s => s.id === id);
