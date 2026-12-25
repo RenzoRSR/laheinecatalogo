@@ -740,7 +740,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261225b';
+const FOTO_V = '20261225c';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -758,8 +758,8 @@ const GUIA = {
 
 const T = (...tallas) => tallas.map(t => [t, 1]);
 
-const TYPES = {camisetas:'Camisetas', hoodies:'Hoodies', chaquetas:'Chaquetas', pantalones:'Pantalones', jorts:'Jorts', accesorios:'Accesorios'};
-const MENU = {megaSup:['camisetas','hoodies','chaquetas'], megaInf:['pantalones','jorts']};
+const TYPES = {camisetas:'Camisetas', hoodies:'Hoodies', chaquetas:'Chaquetas', pantalones:'Pantalones', sudaderas:'Sudaderas', jorts:'Jorts', accesorios:'Accesorios'};
+const MENU = {megaSup:['camisetas','hoodies','chaquetas'], megaInf:['pantalones','sudaderas','jorts']};
 
 const STYLES = [
   {id:'oversize', type:'camisetas', name:'Camiseta Oversize', icon:'g-oversize', colors:['#1d1d1d','#8b8478','#54604e'], sizes:T('S','M','L'), basic:true,
@@ -805,8 +805,8 @@ const STYLES = [
    desc:'Bota ancha y caída suelta de la cadera al tobillo. Combínalo con una camiseta boxy o un hoodie.'},
   {id:'super-baggy', type:'pantalones', name:'Super Baggy', icon:'g-super', colors:['#4d6685','#1f2024','#8a9db3'], sizes:T('28','30','32','34'), words:'superbaggy ancho',
    desc:'Todavía más ancho que el baggy. Volumen total, para los que no van a medias.'},
-  {id:'sudadera-baggy', type:'pantalones', name:'Sudadera Baggy', icon:'g-sweat', colors:['#8a8780','#2a2a2d','#5b6657'], sizes:T('S','M','L'), basic:true,
-   desc:'Sudadera de bota ancha y caída suelta. Cómoda para la casa y con estilo para la calle.'},
+  {id:'sudadera-oversize', type:'sudaderas', name:'Sudadera Oversize', icon:'g-sweat', colors:['#1c1c1e','#b5b5b3','#4a3530'], sizes:T('S','M','L','XL'), basic:true, words:'sudadera jogger buzo pantalon',
+   desc:'Sudadera de corte oversize: bota recta y ancha, caída larga y pretina elástica. Cómoda para la casa y con estilo para la calle.'},
   {id:'jorts', type:'jorts', name:'Jorts', icon:'g-jorts', colors:['#6a83a1','#2b2d33','#a5b4c4'], sizes:T('28','30','32','34'), words:'bermuda short corto',
    desc:'Jean corto de corte amplio. Para los días de calor, con camiseta oversize y medias altas.'},
 ];
@@ -824,6 +824,16 @@ const CODE_REFS = [
    desc:'Baggy tipo carpenter negro con lavado rayado en muslos y bota que le da un tono café. Tira martillera y bolsillo lateral, bota ancha y caída suelta.'},
   {id:'carpenter-005', style:'baggy', name:'Carpenter 005 · Beige', color:'#a8834f', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy tipo carpenter en beige con costuras en contraste. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
+  {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
+   desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
+  {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
+   desc:'Sudadera oversize en gris jaspeado. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
+  {id:'sudadera-cafe', style:'sudadera-oversize', name:'Sudadera 003 · Café', color:'#4a3530', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
+   desc:'Sudadera oversize en café oscuro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
+  {id:'sudadera-beige', style:'sudadera-oversize', name:'Sudadera 004 · Beige', color:'#cbbfa8', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
+   desc:'Sudadera oversize en beige. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
+  {id:'sudadera-hueso', style:'sudadera-oversize', name:'Sudadera 005 · Hueso', color:'#eeeadc', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
+   desc:'Sudadera oversize en hueso. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
 ];
 /* Modelos que ya no se muestran aunque sigan en la hoja */
 const RETIRED = ['baggy-carpenter-azul'];
@@ -861,7 +871,7 @@ const HERO = [
 const LOOKS = [
   {title:'Oversize + Baggy', sub:'3 prendas', bg:'linear-gradient(160deg,#3a3f47,#15171a)', fig:'#ffffff', items:['oversize','baggy','hoodie-oversize']},
   {title:'Denim total',      sub:'3 prendas', bg:'linear-gradient(160deg,#2f4562,#121a25)', fig:'#c9d6e6', items:['chaqueta-denim','boxy-fit','recto']},
-  {title:'Frío bogotano',    sub:'3 prendas', bg:'linear-gradient(160deg,#5a4a3b,#1b1713)', fig:'#f0e5d6', items:['ovejero','basica-terry','sudadera-baggy']},
+  {title:'Frío bogotano',    sub:'3 prendas', bg:'linear-gradient(160deg,#5a4a3b,#1b1713)', fig:'#f0e5d6', items:['ovejero','basica-terry','sudadera-oversize']},
 ];
 
 /* Videos de TikTok: el número es el final del enlace del video */
@@ -1354,7 +1364,7 @@ window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled'
 
 /* ---------- buscador ---------- */
 const SECTIONS = [
-  ...Object.entries(TYPES).filter(([t]) => !styleOf(t)).map(([t,name]) => ({name, attrs:`href="#novedades" data-type="${t}"`, words:{camisetas:'camiseta', hoodies:'hoodie buzo saco capota', chaquetas:'chaqueta abrigo frio', pantalones:'pantalon jean', accesorios:'accesorio gorra'}[t]})),
+  ...Object.entries(TYPES).filter(([t]) => !styleOf(t)).map(([t,name]) => ({name, attrs:`href="#novedades" data-type="${t}"`, words:{camisetas:'camiseta', hoodies:'hoodie buzo saco capota', chaquetas:'chaqueta abrigo frio', pantalones:'pantalon jean', sudaderas:'sudadera jogger', accesorios:'accesorio gorra'}[t]})),
   {name:'Guía de tallas', attrs:'href="#" data-faq="talla"', words:'talla medida calcular peso estatura'},
   {name:'Cambios y garantías', attrs:'href="#" data-faq="cambios"', words:'cambio garantia devolucion'},
   {name:'Esto es La Heine', attrs:'href="#esto-es"', words:'nosotros fotos lifestyle conocenos'},
@@ -1368,7 +1378,7 @@ function search(q){
   const words = norm(q).split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
   const hit = text => words.every(w => norm(text).includes(w));
   const secs = SECTIONS.filter(s => hit(s.name+' '+s.words));
-  const typeWords = {camisetas:'camiseta', hoodies:'hoodie buzo saco', chaquetas:'chaqueta', pantalones:'pantalon jean', jorts:'jean short'};
+  const typeWords = {camisetas:'camiseta', hoodies:'hoodie buzo saco', chaquetas:'chaqueta', pantalones:'pantalon jean', sudaderas:'sudadera jogger', jorts:'jean short'};
   const styles = words.length ? STYLES.filter(s => hit(`${s.name} ${s.words || ''} ${typeWords[s.type]}`)) : [];
   const prods = words.length ? PRODUCTS.filter(p => !p.demo && hit(p.name)) : [];
   const exact = s => words.length && norm(s.name).startsWith(words.join(' '));
