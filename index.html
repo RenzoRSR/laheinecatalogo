@@ -259,6 +259,9 @@
   .drawer__foot{padding:20px 24px;border-top:1px solid var(--line)}
   .drawer__foot p{font-size:12px;color:var(--muted);line-height:1.5;margin-bottom:14px}
   .drawer__foot .btn{width:100%}
+  [hidden]{display:none!important}
+  .soon{grid-column:1/-1;padding:40px 0;text-align:center;color:var(--muted);font-size:14px}
+  .soon p{margin-bottom:16px}
   .order{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .order input,.order select{font:inherit;font-size:13px;padding:11px 12px;border:1px solid var(--line);background:var(--white);border-radius:0;min-width:0}
   .order input[name=nombre],.order input[name=direccion],.order input[name=indicaciones],.order input[name=oficina]{grid-column:1/-1}
@@ -738,6 +741,8 @@ window.SHEET_REFS = null;
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
 const FOTO_V = '20261225b';
+/* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
+const SOLO_REALES = true;
 
 /* Pega aquí los enlaces completos de tus perfiles, entre las comillas */
 const SOCIAL_LINKS = {tiktok:'https://www.tiktok.com/@enzo_rsr_', instagram:'https://www.instagram.com/la.heine.store/'};
@@ -832,7 +837,7 @@ const REFS = MERGED.map(r => r.style === 'accesorios'
 const styleOf = id => STYLES.find(s => s.id === id);
 const PRODUCTS = [
   ...REFS.map(r => { const s = styleOf(r.style) || {}; return {tag:'Nuevo', price:null, icon:s.icon, color:(s.colors||[])[0], type:s.type, sizes:s.sizes, desc:s.desc, ...r}; }),
-  ...STYLES.filter(s => !REFS.some(r => r.style === s.id)).flatMap(s => s.colors.map((color,i) => (
+  ...(SOLO_REALES ? [] : STYLES).filter(s => !REFS.some(r => r.style === s.id)).flatMap(s => s.colors.map((color,i) => (
     {id:`${s.id}-demo-${i+1}`, style:s.id, type:s.type, name:`${s.name} · Diseño ${i+1}`, tag:'Ejemplo', demo:true, icon:s.icon, color, price:null, sizes:s.sizes, desc:s.desc}))),
 ];
 const refsOf = id => PRODUCTS.filter(p => p.style === id);
@@ -952,7 +957,8 @@ function showType(t){
   $('#gridNew').innerHTML = acc ? (accs.length ? accs.map(card).join('') : Array(4).fill(`
     <div class="card"><span class="card__media">${garment({icon:'g-acc',color:'#cfc9bf'})}</span>
     <span class="card__info"><span class="card__name">Próximamente</span></span></div>`).join(''))
-    : (s ? refsOf(t).map(card) : type ? stylesIn(t).map(styleCard) : t === 'todo' ? STYLES.map(styleCard) : news.map(card)).join('');
+    : (() => { const list = s ? refsOf(t).map(card) : type ? stylesIn(t).map(styleCard) : t === 'todo' ? STYLES.filter(x => refsOf(x.id).length).map(styleCard) : news.map(card);
+        return list.length ? list.join('') : `<div class="soon"><p>Estamos subiendo estas prendas. Mientras tanto, pregúntanos qué hay disponible.</p><a class="btn btn--dark" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, ¿qué tienen disponible en ' + (s ? s.name : TYPES[type] || 'la tienda') + '?')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`; })();
   $('#catEyebrow').textContent = acc ? (accs.length ? 'Complementa tu fit' : 'Próximamente') : s ? TYPES[type] : type ? 'Elige una sección' : t === 'todo' ? 'Todas las secciones' : 'Novedades';
   $('#catTitle').innerHTML = s ? s.name : type ? TYPES[type] : t === 'todo' ? 'Toda la<br>colección' : 'Lo nuevo<br>en tienda';
   $('#chips').innerHTML = s && stylesIn(type).length > 1 ? `<a class="chip" href="#novedades" data-type="${type}">Ver todo</a>` + stylesIn(type).map(o => `<a class="chip ${o === s ? 'on' : ''}" href="#novedades" data-type="${o.id}" ${o === s ? 'aria-current="true"' : ''}>${o.name}</a>`).join('') : '';
@@ -969,6 +975,7 @@ $('#categorias').innerHTML = BLOCKS.map(b => `
     <div class="banner__txt"><h3>${b.title}</h3><span class="btn btn--light">Ver ${b.type === 'accesorios' ? 'accesorios' : 'colección'}</span></div>
   </a>`).join('');
 
+if(SOLO_REALES){ const t = new Image(); t.onerror = () => { $('#looks').hidden = true; }; t.src = `fotos/look-1.jpg?v=${FOTO_V}`; }
 $('#looks-grid').innerHTML = LOOKS.map((l,i) => `
   <button class="look" data-look="${i}" aria-label="Ver look ${l.title}">
     <span class="look__bg" style="background:${l.bg}">
@@ -1279,7 +1286,7 @@ let lifeN = 0;
 eachPhoto('lifestyle', src => {
   const html = `<div class="life__item"><img src="${src}" alt="LA HEINE STORE" loading="lazy"></div>`, slot = $('#lifeGrid').children[lifeN++];
   slot && slot.classList.contains('life__ph') ? slot.outerHTML = html : $('#lifeGrid').insertAdjacentHTML('beforeend', html);
-}).then(n => { if(n) $('#lifeGrid').querySelectorAll('.life__ph').forEach(x => x.remove()); });
+}).then(n => { if(n) $('#lifeGrid').querySelectorAll('.life__ph').forEach(x => x.remove()); else if(SOLO_REALES) $('#esto-es').hidden = true; });
 
 /* ---------- Preguntas frecuentes ---------- */
 const waLink = txt => `https://wa.me/${WA}?text=${encodeURIComponent(txt)}`;
