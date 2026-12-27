@@ -441,7 +441,11 @@
         <div class="mega" id="megaInf"></div>
       </div>
       <a class="nav__link" href="#novedades" data-type="">Novedades<sup id="countNew"></sup></a>
-      <a class="nav__link" href="#novedades" data-type="accesorios">Accesorios</a>
+      <div class="nav__item" id="navAcc">
+        <button class="nav__link" aria-expanded="false" aria-controls="megaAcc">Accesorios<span class="nav__sign" aria-hidden="true">+</span></button>
+        <div class="mega" id="megaAcc"></div>
+      </div>
+      <a class="nav__link" id="navAccLink" href="#novedades" data-type="accesorios">Accesorios</a>
       <a class="nav__link" href="#looks">Looks</a>
     </nav>
     <a href="#" class="logo" aria-label="LA HEINE STORE, inicio">LA HEINE<small>STORE</small></a>
@@ -666,6 +670,11 @@
 <svg width="0" height="0" style="position:absolute">
   <defs>
     <symbol id="g-acc" viewBox="0 0 100 100"><path d="M22 40h56l6 50H16z"/><path d="M36 48V30a14 14 0 0 1 28 0v18h-5V30a9 9 0 0 0-18 0v18z"/></symbol>
+    <symbol id="g-earring" viewBox="0 0 100 100"><circle cx="50" cy="22" r="7"/><path fill-rule="evenodd" d="M50 34a24 24 0 1 1 0 48a24 24 0 1 1 0-48zm0 7a17 17 0 1 0 0 34a17 17 0 1 0 0-34z"/></symbol>
+    <symbol id="g-chain" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 10c22 0 34 18 34 40S72 90 50 90 16 72 16 50 28 10 50 10zm0 7c-17 0-27 15-27 33s10 33 27 33 27-15 27-33-10-33-27-33z"/><circle cx="50" cy="88" r="7"/></symbol>
+    <symbol id="g-ring" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 34a28 28 0 1 1 0 56a28 28 0 1 1 0-56zm0 8a20 20 0 1 0 0 40a20 20 0 1 0 0-40z"/><path d="M40 16h20l6 10-16 12-16-12z"/></symbol>
+    <symbol id="g-bracelet" viewBox="0 0 100 100"><path fill-rule="evenodd" d="M50 26c22 0 38 11 38 24S72 74 50 74 12 63 12 50s16-24 38-24zm0 8c-17 0-30 7-30 16s13 16 30 16 30-7 30-16-13-16-30-16z"/></symbol>
+    <symbol id="g-cap" viewBox="0 0 100 100"><path d="M18 62c0-22 14-36 32-36s32 14 32 36z"/><path d="M14 62h76c4 0 6 4 2 6-10 4-26 6-40 6H14c-4 0-4-12 0-12z" fill="rgba(0,0,0,.25)"/></symbol>
     <symbol id="g-tee" viewBox="0 0 100 100"><path d="M34 14c4 5 9 7 16 7s12-2 16-7l22 10-7 18-10-4v48H29V38l-10 4-7-18z"/></symbol>
     <symbol id="g-oversize" viewBox="0 0 100 100"><path d="M33 12c4 6 10 8 17 8s13-2 17-8l26 12-8 22-12-4v50H27V42l-12 4-8-22z"/></symbol>
     <symbol id="g-hoodie" viewBox="0 0 100 100"><path d="M38 10c2-4 8-6 12-6s10 2 12 6l6 8 22 10-6 40-10-2V92H26V66l-10 2-6-40 22-10z"/><path d="M42 50h16v12H42z" fill="rgba(0,0,0,.12)"/></symbol>
@@ -758,8 +767,10 @@ const GUIA = {
 
 const T = (...tallas) => tallas.map(t => [t, 1]);
 
-const TYPES = {camisetas:'Camisetas', hoodies:'Hoodies', chaquetas:'Chaquetas', pantalones:'Pantalones', sudaderas:'Sudaderas', jorts:'Jorts', accesorios:'Accesorios'};
-const MENU = {megaSup:['camisetas','hoodies','chaquetas'], megaInf:['pantalones','sudaderas','jorts']};
+const TYPES = {camisetas:'Camisetas', hoodies:'Hoodies', chaquetas:'Chaquetas', pantalones:'Pantalones', sudaderas:'Sudaderas', jorts:'Jorts', joyeria:'Joyería', gorras:'Gorras', accesorios:'Accesorios'};
+const MENU = {megaSup:['camisetas','hoodies','chaquetas'], megaInf:['pantalones','sudaderas','jorts'], megaAcc:['joyeria','gorras']};
+/* Accesorios sale en el menú apenas haya uno con unidades. Para verlo antes: ?vista=accesorios */
+const ACC_TYPES = MENU.megaAcc, ACC_PREVIEW = /[?&]vista=accesorios/.test(location.search);
 
 const STYLES = [
   {id:'oversize', type:'camisetas', name:'Camiseta Oversize', icon:'g-oversize', colors:['#1d1d1d','#8b8478','#54604e'], sizes:T('S','M','L'), basic:true,
@@ -807,6 +818,16 @@ const STYLES = [
    desc:'Todavía más ancho que el baggy. Volumen total, para los que no van a medias.'},
   {id:'sudadera-oversize', type:'sudaderas', name:'Sudadera Oversize', icon:'g-sweat', colors:['#1c1c1e','#b5b5b3','#4a3530'], sizes:T('S','M','L','XL'), basic:true, words:'sudadera jogger buzo pantalon',
    desc:'Sudadera de corte oversize: bota recta y ancha, caída larga y pretina elástica. Cómoda para la casa y con estilo para la calle.'},
+  {id:'topos', type:'joyeria', name:'Topos', icon:'g-earring', colors:['#c9c9c9','#d4b26a','#2a2a2a'], sizes:T('Única'), words:'aretes arete topo piercing',
+   desc:'Topos para completar el fit. Se ven solos o combinados con cadena.'},
+  {id:'cadenas', type:'joyeria', name:'Cadenas', icon:'g-chain', colors:['#c9c9c9','#d4b26a','#2a2a2a'], sizes:T('Única'), words:'cadena collar',
+   desc:'Cadenas para llevar por encima de la camiseta o el hoodie.'},
+  {id:'anillos', type:'joyeria', name:'Anillos', icon:'g-ring', colors:['#c9c9c9','#d4b26a','#2a2a2a'], sizes:T('Única'), words:'anillo',
+   desc:'Anillos para cerrar el outfit en los detalles.'},
+  {id:'pulseras', type:'joyeria', name:'Pulseras', icon:'g-bracelet', colors:['#c9c9c9','#d4b26a','#2a2a2a'], sizes:T('Única'), words:'pulsera manilla',
+   desc:'Pulseras y manillas para sumar a cualquier outfit.'},
+  {id:'gorras', type:'gorras', name:'Gorras', icon:'g-cap', colors:['#1d1d1d','#8b8478','#4a5a70'], sizes:T('Única'), words:'gorra cachucha',
+   desc:'Gorras para rematar el fit.'},
   {id:'jorts', type:'jorts', name:'Jorts', icon:'g-jorts', colors:['#6a83a1','#2b2d33','#a5b4c4'], sizes:T('28','30','32','34'), words:'bermuda short corto',
    desc:'Jean corto de corte amplio. Para los días de calor, con camiseta oversize y medias altas.'},
 ];
@@ -936,7 +957,7 @@ function card(p){
 
 /* Tarjeta de una sección: abre todos sus colores y diseños */
 function styleCard(s){
-  const refs = refsOf(s.id), p = refs[0], real = refs.filter(r => !r.demo).length;
+  const refs = refsOf(s.id), p = refs[0] || {id:s.id, icon:s.icon, color:(s.colors||[])[0], demo:true}, real = refs.filter(r => !r.demo).length;
   return `
   <article class="card">
     <a class="card__open" href="#novedades" data-type="${s.id}">
@@ -954,8 +975,11 @@ $('#announce').innerHTML = Array(8).fill(ANNOUNCE).flat()
   .map(([a,b]) => `<span><b>${a}</b> · ${b}</span>`).join('');
 
 /* Menú: tipos de prenda y sus secciones */
-const stylesIn = t => STYLES.filter(s => s.type === t && refsOf(s.id).some(inStock));
+const stylesIn = t => STYLES.filter(s => s.type === t && (refsOf(s.id).some(inStock) || (ACC_PREVIEW && ACC_TYPES.includes(t))));
+const ACC_ON = ACC_PREVIEW || ACC_TYPES.some(t => stylesIn(t).length);
+if(ACC_ON) $('#navAccLink').remove(); else $('#navAcc').remove();
 for (const [el, types] of Object.entries(MENU)) {
+  if(!$('#'+el)) continue;
   $('#'+el).innerHTML = types.map(t => `<div class="mega__col">
       <a class="mega__type" href="#novedades" data-type="${t}">${TYPES[t]}</a>
       <ul>${stylesIn(t).filter(s => s.name !== TYPES[t]).map(s => `<li><a href="#novedades" data-type="${s.id}">${s.name}</a></li>`).join('')}</ul>
@@ -970,12 +994,13 @@ $('#countNew').textContent = realRefs.length || '';
 function showType(t){
   const s = styleOf(t), type = s ? s.type : TYPES[t] ? t : '';
   const acc = type === 'accesorios', accs = PRODUCTS.filter(p => p.type === 'accesorios');
-  $('#gridNew').innerHTML = acc ? (accs.length ? accs.map(card).join('') : Array(4).fill(`
+  const accSecs = ACC_TYPES.flatMap(stylesIn);
+  $('#gridNew').innerHTML = acc && ACC_ON ? accSecs.map(styleCard).join('') + accs.map(card).join('') : acc ? (accs.length ? accs.map(card).join('') : Array(4).fill(`
     <div class="card"><span class="card__media">${garment({icon:'g-acc',color:'#cfc9bf'})}</span>
     <span class="card__info"><span class="card__name">Próximamente</span></span></div>`).join(''))
     : (() => { const list = s ? refsOf(t).map(card) : type ? stylesIn(t).map(styleCard) : t === 'todo' ? STYLES.filter(x => refsOf(x.id).length).map(styleCard) : news.map(card);
         return list.length ? list.join('') : `<div class="soon"><p>Estamos subiendo estas prendas. Mientras tanto, pregúntanos qué hay disponible.</p><a class="btn btn--dark" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, ¿qué tienen disponible en ' + (s ? s.name : TYPES[type] || 'la tienda') + '?')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`; })();
-  $('#catEyebrow').textContent = acc ? (accs.length ? 'Complementa tu fit' : 'Próximamente') : s ? TYPES[type] : type ? 'Elige una sección' : t === 'todo' ? 'Todas las secciones' : 'Novedades';
+  $('#catEyebrow').textContent = acc ? (ACC_ON || accs.length ? 'Complementa tu fit' : 'Próximamente') : s ? TYPES[type] : type ? 'Elige una sección' : t === 'todo' ? 'Todas las secciones' : 'Novedades';
   $('#catTitle').innerHTML = s ? s.name : type ? TYPES[type] : t === 'todo' ? 'Toda la<br>colección' : 'Lo nuevo<br>en tienda';
   $('#chips').innerHTML = s && stylesIn(type).length > 1 ? `<a class="chip" href="#novedades" data-type="${type}">Ver todo</a>` + stylesIn(type).map(o => `<a class="chip ${o === s ? 'on' : ''}" href="#novedades" data-type="${o.id}" ${o === s ? 'aria-current="true"' : ''}>${o.name}</a>`).join('') : '';
   $('#catLink').dataset.type = t === 'todo' ? '' : 'todo';
@@ -1370,7 +1395,7 @@ window.addEventListener('scroll', () => $('#header').classList.toggle('scrolled'
 
 /* ---------- buscador ---------- */
 const SECTIONS = [
-  ...Object.entries(TYPES).filter(([t]) => !styleOf(t)).map(([t,name]) => ({name, attrs:`href="#novedades" data-type="${t}"`, words:{camisetas:'camiseta', hoodies:'hoodie buzo saco capota', chaquetas:'chaqueta abrigo frio', pantalones:'pantalon jean', sudaderas:'sudadera jogger', accesorios:'accesorio gorra'}[t]})),
+  ...Object.entries(TYPES).filter(([t]) => !styleOf(t)).map(([t,name]) => ({name, attrs:`href="#novedades" data-type="${t}"`, words:{camisetas:'camiseta', hoodies:'hoodie buzo saco capota', chaquetas:'chaqueta abrigo frio', pantalones:'pantalon jean', sudaderas:'sudadera jogger', joyeria:'joyeria joya topos aretes cadena anillo pulsera', gorras:'gorra cachucha', accesorios:'accesorio gorra joyeria'}[t]})),
   {name:'Guía de tallas', attrs:'href="#" data-faq="talla"', words:'talla medida calcular peso estatura'},
   {name:'Cambios y garantías', attrs:'href="#" data-faq="cambios"', words:'cambio garantia devolucion'},
   {name:'Esto es La Heine', attrs:'href="#esto-es"', words:'nosotros fotos lifestyle conocenos'},
