@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261229a';
+const FOTO_V = '20261229b';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -812,8 +812,10 @@ const STYLES = [
    desc:'Bota recta, con el mismo ancho de la rodilla al tobillo. Fácil de combinar para todos los días.'},
   {id:'wide-leg', type:'pantalones', name:'Wide Leg', icon:'g-baggy', colors:['#7f96b0','#2d2f35','#8f7f93'], sizes:T('28','30','32','34'), words:'wideleg ancho',
    desc:'Pierna ancha y pareja desde la cadera hasta abajo. Caída larga y limpia.'},
-  {id:'baggy', type:'pantalones', name:'Baggy', icon:'g-baggy', colors:['#5b7593','#232428','#93a3b3'], sizes:T('28','30','32','34'),
+  {id:'baggy', type:'pantalones', name:'Baggy Clásico', icon:'g-baggy', colors:['#5b7593','#232428','#93a3b3'], sizes:T('28','30','32','34'), words:'baggy clasico ancho',
    desc:'Bota ancha y caída suelta de la cadera al tobillo. Combínalo con una camiseta boxy o un hoodie.'},
+  {id:'baggy-carpenter', type:'pantalones', name:'Baggy Carpenter', icon:'g-baggy', colors:['#9fb2c4','#7d8087','#3b3f47'], sizes:T('28','30','32','34'), words:'baggy carpenter martillera ancho',
+   desc:'Baggy con detalles de pantalón de trabajo: tira martillera y bolsillo lateral. Bota ancha y caída suelta.'},
   {id:'super-baggy', type:'pantalones', name:'Super Baggy', icon:'g-super', colors:['#4d6685','#1f2024','#8a9db3'], sizes:T('28','30','32','34'), words:'superbaggy ancho',
    desc:'Todavía más ancho que el baggy. Volumen total, para los que no van a medias.'},
   {id:'sudadera-oversize', type:'sudaderas', name:'Sudadera Oversize', icon:'g-sweat', colors:['#1c1c1e','#b5b5b3','#4a3530'], sizes:T('S','M','L','XL'), basic:true, words:'sudadera jogger buzo pantalon',
@@ -835,16 +837,24 @@ const STYLES = [
 /* ↓↓↓ Productos reales: cada color y cada diseño.
    Si la hoja de Google está conectada, la lista sale de la pestaña "Inventario" y esta queda solo de respaldo. */
 const CODE_REFS = [
-  {id:'carpenter-001', style:'baggy', name:'Carpenter 001 · Azul Claro', color:'#9fb2c4', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+  {id:'carpenter-001', style:'baggy-carpenter', name:'Carpenter 001 · Azul Claro', color:'#9fb2c4', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy tipo carpenter en azul claro con lavado desgastado. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta de la cadera al tobillo.'},
-  {id:'carpenter-002', style:'baggy', name:'Carpenter 002 · Gris Ratón', color:'#7d8087', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+  {id:'carpenter-002', style:'baggy-carpenter', name:'Carpenter 002 · Gris Ratón', color:'#7d8087', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy tipo carpenter en gris ratón con lavado desgastado. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
-  {id:'carpenter-003', style:'baggy', name:'Carpenter 003 · Gris Oscuro', color:'#3b3f47', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+  {id:'carpenter-003', style:'baggy-carpenter', name:'Carpenter 003 · Gris Oscuro', color:'#3b3f47', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy tipo carpenter en gris oscuro con lavado suave en muslos. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
-  {id:'carpenter-004', style:'baggy', name:'Carpenter 004 · Negro con Rayas', color:'#3a3436', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+  {id:'carpenter-004', style:'baggy-carpenter', name:'Carpenter 004 · Negro con Rayas', color:'#3a3436', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy tipo carpenter negro con lavado rayado en muslos y bota que le da un tono café. Tira martillera y bolsillo lateral, bota ancha y caída suelta.'},
-  {id:'carpenter-005', style:'baggy', name:'Carpenter 005 · Beige', color:'#a8834f', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+  {id:'carpenter-005', style:'baggy-carpenter', name:'Carpenter 005 · Beige', color:'#a8834f', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy tipo carpenter en beige con costuras en contraste. Tira martillera y bolsillo lateral en la pierna, bota ancha y caída suelta.'},
+  {id:'baggy-001', style:'baggy', name:'Baggy 001 · Azul Verdoso', color:'#6f8a86', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy clásico en azul con lavado verdoso y desgaste claro en muslos. Bota ancha y caída suelta de la cadera al tobillo, con costuras curvas en las piernas y cinco bolsillos.'},
+  {id:'baggy-002', style:'baggy', name:'Baggy 002 · Azul Claro', color:'#a7b8c4', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy clásico en azul claro con lavado suave. Bota ancha y caída suelta de la cadera al tobillo, con costuras curvas en las piernas y cinco bolsillos.'},
+  {id:'baggy-003', style:'baggy', name:'Baggy 003 · Azul Medio', color:'#5b84b8', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy clásico en azul medio con lavado marmoleado. Bota ancha y caída suelta de la cadera al tobillo, con costuras curvas en las piernas y cinco bolsillos.'},
+  {id:'baggy-004', style:'baggy', name:'Baggy 004 · Azul Oscuro', color:'#2a3140', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Baggy clásico en azul muy oscuro con costuras en contraste ocre. Bota ancha y caída suelta de la cadera al tobillo, con costuras curvas en las piernas y cinco bolsillos.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
@@ -869,6 +879,8 @@ const CODE_REFS = [
    desc:'Barrel en gris con desgaste claro en muslos y rodillas. Pierna curva: amplia en la rodilla y más cerrada en el tobillo, con cinco bolsillos.'},
   {id:'barrel-007', style:'barrel', name:'Barrel 007 · Negro Desgastado', color:'#3a3a3c', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Barrel negro con lavado desgastado, bigotes en la cadera y costuras en contraste. Pierna curva: amplia en la rodilla y más cerrada en el tobillo, con cinco bolsillos.'},
+  {id:'barrel-008', style:'barrel', name:'Barrel 008 · Negro', color:'#1f1f22', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
+   desc:'Barrel negro entero, sin desgaste. Pierna curva: amplia en la rodilla y más cerrada en el tobillo, con cinco bolsillos.'},
 ];
 /* Modelos que ya no se muestran aunque sigan en la hoja */
 const RETIRED = ['baggy-carpenter-azul'];
