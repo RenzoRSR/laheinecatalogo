@@ -102,7 +102,8 @@
   .hero.sweep h1 .n2{animation-delay:.15s}
   @keyframes sweep{from{background-position:100% 0}to{background-position:0 0}}
   @keyframes nameIn{from{opacity:0;transform:translateY(46px);clip-path:inset(0 0 100% 0)}to{opacity:1;transform:none;clip-path:inset(-20% -5% -20% -5%)}}
-  .hero .btn{margin-top:34px}
+  .hero .btn{margin-top:34px;background:rgba(0,0,0,.55)}
+  .hero .btn:hover{background:var(--white)}
   .hero__dots{position:absolute;z-index:2;bottom:14px;left:50%;transform:translateX(-50%);display:flex;align-items:center}
   .hero__dots button{height:44px;padding:0 5px;display:grid;place-items:center}
   .hero__dots i{display:block;width:34px;height:3px;background:rgba(255,255,255,.45);transition:background .3s}
@@ -124,7 +125,7 @@
   .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:28px 14px}
   /* Foto real encima de una ilustración provisional; si la foto no existe, queda la ilustración */
   .ph{position:absolute;inset:0;overflow:hidden}
-  .ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
   .ph>svg.scene{position:absolute;inset:0;width:100%;height:100%}
 
   .card{position:relative}
@@ -173,14 +174,14 @@
   .life__ph span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.55)}
 
   /* ---------- Banners de categoría ---------- */
-  .banners{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding-top:0}
+  .banners{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding-top:0}
   .banner{position:relative;aspect-ratio:1/1.25;overflow:hidden;color:var(--white);display:flex;align-items:flex-end;padding:28px}
   .banner__bg{position:absolute;inset:0;transition:transform .6s}
-  .banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.55),transparent 55%)}
+  .banner__bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.78),rgba(0,0,0,.35) 32%,transparent 60%)}
   .banner:hover .banner__bg{transform:scale(1.03)}
   .banner__fig{position:absolute;inset:0;margin:auto;width:58%;height:58%;opacity:.3}
   .banner__txt{position:relative}
-  .banner__txt h3{font-family:var(--display);font-weight:900;font-size:clamp(30px,3.6vw,58px);text-transform:uppercase;line-height:.9;margin-bottom:18px}
+  .banner__txt h3{font-family:var(--display);font-weight:900;font-size:clamp(22px,2.7vw,46px);text-transform:uppercase;line-height:.9;margin-bottom:16px}
 
   /* ---------- Beneficios ---------- */
   .perks{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:0}
@@ -381,9 +382,10 @@
     .grid{grid-template-columns:repeat(2,1fr);gap:24px 10px}
     .looks{grid-template-columns:1fr 1fr}
     .looks .look:last-child{grid-column:1/-1;aspect-ratio:4/3}
-    .banners{grid-template-columns:1fr}
-    .banner{aspect-ratio:16/11}
-    .banner__txt h3{font-size:40px}
+    .banners{grid-template-columns:1fr 1fr;gap:10px}
+    .banner{padding:14px}
+    .banner__txt h3{font-size:clamp(16px,4.9vw,38px);margin-bottom:10px}
+    .banner .btn{height:38px;padding:0 14px;font-size:10px;letter-spacing:.12em}
     .foot{grid-template-columns:1fr 1fr}
     .foot__news{grid-column:1/-1}
     .modal{padding:10px}
@@ -728,13 +730,15 @@ window.SHEET_REFS = null;
 <script type="text/plain" id="app">
 /* =========================================================
    FOTOS — guárdalas en la carpeta "fotos", junto a este archivo, en .jpg:
-     portada-1.jpg, portada-2.jpg, portada-3.jpg      → portada (horizontales)
+     portada-1.webp ... portada-3.webp                → portada en computador (horizontales, 1920x1080)
+     portada-1-m.webp ... portada-3-m.webp            → portada en celular (verticales, 900x1700)
      ID-1.jpg, ID-2.jpg, ID-3.jpg, ID-4.jpg...        → fotos del producto, todas las que quieras
        (ej. recto-azul-1.jpg). Numéralas seguidas: la 1 es la principal, la 2 sale al pasar
        el cursor y todas aparecen en la ventana del producto.
      look-1.jpg, look-2.jpg, look-3.jpg               → looks
      lifestyle-1.jpg, lifestyle-2.jpg...              → "Esto es La Heine", todas las que quieras
-     bloque-pantalones.jpg, bloque-hoodies.jpg, bloque-accesorios.jpg
+     bloque-pantalones.webp, bloque-hoodies.webp, bloque-chaquetas.webp, bloque-camisetas.webp (1000x1250)
+     mini/ID-N.webp                                   → versión liviana para las tarjetas: python3 tools/minis.py
    Mientras una foto no exista, se ve una ilustración provisional.
 
    SECCIONES (STYLES): cada tipo de prenda del menú: Barrel, Recto, Hoodie Oversize...
@@ -749,7 +753,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261230g';
+const FOTO_V = '20261230i';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -1174,8 +1178,10 @@ const refsOf = id => PRODUCTS.filter(p => p.style === id);
 const BLOCKS = [
   {type:'pantalones', title:'Pantalones', icon:'g-pants',  bg:'linear-gradient(160deg,#30425a,#1a2433)'},
   {type:'hoodies',    title:'Hoodies',    icon:'g-hoodie', bg:'linear-gradient(160deg,#4a433b,#161514)'},
-  {type:'accesorios', title:'Accesorios', icon:'g-acc',    bg:'linear-gradient(160deg,#4b5442,#191c16)'},
+  {type:'chaquetas',  title:'Chaquetas',  icon:'g-jacket', bg:'linear-gradient(160deg,#3a3f47,#15171a)'},
+  {type:'camisetas',  title:'Camisetas',  icon:'g-oversize', bg:'linear-gradient(160deg,#4b5442,#191c16)'},
 ];
+/* Cuando haya accesorios, agrega aquí: {type:'accesorios', title:'Accesorios', icon:'g-acc', bg:'...'} y la foto bloque-accesorios.webp */
 
 /* Ilustraciones provisionales de la portada (se ven solo mientras no estén las fotos) */
 const u = (id,x,y,w,fill,extra='') => `<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w}" fill="${fill}" ${extra}/>`;
@@ -1224,7 +1230,14 @@ function photo(file, alt, fallback, cls=''){
 }
 
 /* Foto número n de un producto (los ejemplos solo tienen ilustración) */
-const pic = (p, n, alt='', cls='') => p.demo ? `<span class="ph ${cls} nofoto">${garment(p)}</span>` : photo(`${p.id}-${n}`, alt, garment(p), cls);
+/* Las tarjetas usan la versión liviana (fotos/mini, se crea con tools/minis.py); si no existe, cae al .jpg original.
+   La foto 2 solo se pide donde hay cursor: en el celular nunca se ve y gastaba datos. */
+const HOVER = matchMedia('(hover:hover)').matches;
+const pic = (p, n, alt='', cls='') => p.demo ? `<span class="ph ${cls} nofoto">${garment(p)}</span>`
+  : n === 2 && !HOVER ? ''
+  : `<span class="ph ${cls}">${garment(p)}<img src="fotos/mini/${p.id}-${n}.webp?v=${FOTO_V}" alt="${alt}" loading="lazy" decoding="async" onload="this.classList.add('ok')" onerror="if(!this.dataset.o){this.dataset.o=1;this.src='fotos/${p.id}-${n}.jpg?v=${FOTO_V}'}else{this.parentNode.classList.add('nofoto');this.remove()}"></span>`;
+/* Fotos del inicio: portada-N.webp (computador), portada-N-m.webp (celular) y bloque-TIPO.webp */
+const homePic = (file, fallback, mobile, first) => `<span class="ph">${fallback}<picture>${mobile ? `<source media="(max-aspect-ratio:1/1)" srcset="fotos/${file}-m.webp?v=${FOTO_V}">` : ''}<img src="fotos/${file}.webp?v=${FOTO_V}" alt="" decoding="async" ${first ? 'fetchpriority="high"' : 'loading="lazy"'} onerror="this.closest('.ph').classList.add('nofoto');this.parentNode.remove()"></picture></span>`;
 
 const inStock = p => p.sizes.some(s => s[1]);
 const priceText = p => p.price ? fmt(p.price) : 'Consultar precio';
@@ -1303,7 +1316,7 @@ showType('');
 $('#categorias').innerHTML = BLOCKS.map(b => `
   <a class="banner" href="#novedades" data-type="${b.type}">
     <div class="banner__bg" style="background:${b.bg}">
-      ${photo('bloque-'+b.type, '', `<svg class="banner__fig" viewBox="0 0 100 100" aria-hidden="true"><use href="#${b.icon}" fill="#fff"/></svg>`)}
+      ${homePic('bloque-'+b.type, `<svg class="banner__fig" viewBox="0 0 100 100" aria-hidden="true"><use href="#${b.icon}" fill="#fff"/></svg>`)}
     </div>
     <div class="banner__txt"><h3>${b.title}</h3><span class="btn btn--light">Ver ${b.type === 'accesorios' ? 'accesorios' : 'colección'}</span></div>
   </a>`).join('');
@@ -1339,7 +1352,7 @@ function openVideo(id){
 /* ---------- portada que cambia ---------- */
 const PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const PLAY  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
-$('#slides').innerHTML = HERO.map((s,i) => `<div class="slide">${photo('portada-'+(i+1), '', s)}</div>`).join('');
+$('#slides').innerHTML = HERO.map((s,i) => `<div class="slide">${homePic('portada-'+(i+1), s, true, !i)}</div>`).join('');
 $('#dots').innerHTML = HERO.map((_,i) => `<button data-slide="${i}" aria-label="Ver foto ${i+1} de ${HERO.length}"><i></i></button>`).join('') + '<button class="hero__pause" id="pause"></button>';
 let slide = 0, timer = null;
 function goSlide(i, sweep = true){
