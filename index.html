@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261229b';
+const FOTO_V = '20261229c';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -808,7 +808,7 @@ const STYLES = [
    desc:'Pierna curva: amplia en la rodilla y más cerrada en el tobillo. El corte que se roba la mirada.'},
   {id:'bordado', type:'pantalones', name:'Bordado', icon:'g-emb', colors:['#3a4c66','#27272b','#7b8fa8'], sizes:T('28','30','32','34'),
    desc:'Pantalón con diseños bordados. Déjalo hablar y ponle encima algo sencillo.'},
-  {id:'recto', type:'pantalones', name:'Recto', icon:'g-pants', colors:['#3f536b','#26272b','#8297ae'], sizes:T('34','36','38'), words:'bota recta',
+  {id:'recto', type:'pantalones', name:'Recto', icon:'g-pants', colors:['#3f536b','#26272b','#8297ae'], sizes:T('28','30','32','34','36'), words:'bota recta',
    desc:'Bota recta, con el mismo ancho de la rodilla al tobillo. Fácil de combinar para todos los días.'},
   {id:'wide-leg', type:'pantalones', name:'Wide Leg', icon:'g-baggy', colors:['#7f96b0','#2d2f35','#8f7f93'], sizes:T('28','30','32','34'), words:'wideleg ancho',
    desc:'Pierna ancha y pareja desde la cadera hasta abajo. Caída larga y limpia.'},
@@ -855,6 +855,22 @@ const CODE_REFS = [
    desc:'Baggy clásico en azul medio con lavado marmoleado. Bota ancha y caída suelta de la cadera al tobillo, con costuras curvas en las piernas y cinco bolsillos.'},
   {id:'baggy-004', style:'baggy', name:'Baggy 004 · Azul Oscuro', color:'#2a3140', price:139900, tag:'Nuevo', sizes:T('28','30','32','34'),
    desc:'Baggy clásico en azul muy oscuro con costuras en contraste ocre. Bota ancha y caída suelta de la cadera al tobillo, con costuras curvas en las piernas y cinco bolsillos.'},
+  {id:'recto-001', style:'recto', name:'Recto 001 · Negro Dragón', color:'#1e1e20', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto negro con estampado de dragón en tono sobre la pierna. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-002', style:'recto', name:'Recto 002 · Verde Militar', color:'#5d6450', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en verde militar. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-003', style:'recto', name:'Recto 003 · Azul Lavado', color:'#6f7f86', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul con lavado sucio y pliegues adelante. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-004', style:'recto', name:'Recto 004 · Azul Claro', color:'#94b4d6', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul claro. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-005', style:'recto', name:'Recto 005 · Negro Serpiente', color:'#3a3b3d', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto negro con textura tipo piel de serpiente. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-006', style:'recto', name:'Recto 006 · Gris Claro', color:'#c4c6c8', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en gris claro. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-007', style:'recto', name:'Recto 007 · Gris Medio', color:'#9a9c9f', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en gris medio. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-008', style:'recto', name:'Recto 008 · Gris Oscuro', color:'#6e7074', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en dril gris oscuro. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
