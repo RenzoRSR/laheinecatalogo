@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261229c';
+const FOTO_V = '20261229d';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -830,7 +830,7 @@ const STYLES = [
    desc:'Pulseras y manillas para sumar a cualquier outfit.'},
   {id:'gorras', type:'gorras', name:'Gorras', icon:'g-cap', colors:['#1d1d1d','#8b8478','#4a5a70'], sizes:T('Única'), words:'gorra cachucha',
    desc:'Gorras para rematar el fit.'},
-  {id:'jorts', type:'jorts', name:'Jorts', icon:'g-jorts', colors:['#6a83a1','#2b2d33','#a5b4c4'], sizes:T('28','30','32','34'), words:'bermuda short corto',
+  {id:'jorts', type:'jorts', name:'Jorts', icon:'g-jorts', colors:['#6a83a1','#2b2d33','#a5b4c4'], sizes:T('26','28','30','32','34','36'), words:'bermuda short corto',
    desc:'Jean corto de corte amplio. Para los días de calor, con camiseta oversize y medias altas.'},
 ];
 
@@ -871,6 +871,32 @@ const CODE_REFS = [
    desc:'Recto en gris medio. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
   {id:'recto-008', style:'recto', name:'Recto 008 · Gris Oscuro', color:'#6e7074', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
    desc:'Recto en dril gris oscuro. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-009', style:'recto', name:'Recto 009 · Gris Carbón', color:'#4a4a4c', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en gris carbón con costuras en contraste ocre. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-010', style:'recto', name:'Recto 010 · Azul Oscuro Rotos', color:'#24324d', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul oscuro con rotos en las rodillas. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-011', style:'recto', name:'Recto 011 · Azul Alambre de Púas', color:'#6f93c2', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul medio con estampado de alambre de púas. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-012', style:'recto', name:'Recto 012 · Negro Alambre de Púas', color:'#1f2024', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto negro con estampado de alambre de púas en gris. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-013', style:'recto', name:'Recto 013 · Café Mármol', color:'#6b5a40', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto café con estampado tipo mármol y pliegues adelante. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-014', style:'recto', name:'Recto 014 · Azul Claro Desgastado', color:'#a9c3dc', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul claro con desgaste. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-015', style:'recto', name:'Recto 015 · Azul Morado Líneas', color:'#2e3768', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul con tono morado y estampado de líneas a lo largo de la pierna. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-016', style:'recto', name:'Recto 016 · Café Oscuro', color:'#3e2a26', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en café oscuro con costuras en contraste ocre. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-017', style:'recto', name:'Recto 017 · Azul Hielo', color:'#b9cde0', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul hielo con costuras en contraste ocre. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-018', style:'recto', name:'Recto 018 · Azul Cielo', color:'#a7bdd3', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul cielo con costuras en blanco. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-019', style:'recto', name:'Recto 019 · Azul Verdoso', color:'#4a6278', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto azul con desgaste de tono verdoso en muslos y rodillas. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-020', style:'recto', name:'Recto 020 · Azul Oscuro Bigotes', color:'#334760', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul oscuro con bigotes de desgaste en la cadera. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
+  {id:'recto-021', style:'recto', name:'Recto 021 · Azul Noche', color:'#1e2433', price:129900, tag:'Nuevo', sizes:T('28','30','32','34','36'),
+   desc:'Recto en azul noche con costuras en contraste ocre. Bota recta, con el mismo ancho de la rodilla al tobillo, y cinco bolsillos.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
