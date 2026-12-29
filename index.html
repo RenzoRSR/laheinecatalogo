@@ -221,6 +221,12 @@
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
   .chips:empty{display:none}
   .chip{padding:10px 16px;border:1px solid var(--line);border-radius:22px;font-size:13px;font-weight:500;white-space:nowrap;transition:border-color .2s}
+  .sizef{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px;margin-bottom:26px}
+  .sizef:empty{display:none}
+  .sizef__label{font-size:13px;font-weight:600}
+  .sizef__opts{display:flex;flex-wrap:wrap;gap:6px}
+  .sizef .size{min-width:44px;height:40px;padding:0 12px;border-radius:20px;font-size:13px}
+  .sizef__n{font-size:13px;color:var(--muted)}
   .chip:hover{border-color:var(--ink)}
   .chip.on{background:var(--ink);border-color:var(--ink);color:var(--white)}
   .social__btns{margin-top:28px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
@@ -499,6 +505,7 @@
     <a href="#novedades" class="link-under" id="catLink" data-type="todo">Ver toda la colección</a>
   </div>
   <div class="chips" id="chips"></div>
+  <div class="sizef" id="sizeFilter"></div>
   <div class="grid" id="gridNew"></div>
 </section>
 
@@ -763,7 +770,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261230k';
+const FOTO_V = '20261230l';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -1298,18 +1305,41 @@ for (const [el, types] of Object.entries(MENU)) {
 const realRefs = PRODUCTS.filter(p => !p.demo && p.style);
 /* Con 4 o más modelos reales, Novedades muestra solo prendas reales (sin "Ejemplo") */
 /* Para escoger lo que sale en "Lo nuevo en tienda", pon aquí hasta 8 ID, ej. ['cam-bf-003','chq-dn-001']. Vacío: las primeras 8 prendas de la lista */
-const NOVEDADES = [];
+const NOVEDADES = ['cam-bf-003','chq-dn-001','hoodie-002','chq-bf-005','cam-tb-001','hoodie-ng-003','chq-cs-005','cam-bf-006'];
 const newsReal = [...new Set([...NOVEDADES.map(id => realRefs.find(p => p.id === id)).filter(p => p && inStock(p)), ...realRefs])];
 const news = realRefs.length >= 4 ? newsReal.slice(0,8) : [...new Set([...realRefs, ...['hoodie-boxyfit','baggy','oversize','chaqueta-algodon','jorts','doble-manga','recto','chaqueta-bomber'].map(id => refsOf(id)[0])])].slice(0,8);
 $('#countNew').textContent = realRefs.length || '';
-function showType(t){
+/* Filtro por talla: sale en las secciones con más de 3 prendas y más de una talla; solo cuenta tallas con unidades */
+let sizePick = null; /* {style, size} */
+const inSize = (p, z) => p.sizes.some(x => x[1] && x[0] === z);
+function sizeFilter(s){
+  const box = $('#sizeFilter'), refs = s ? refsOf(s.id).filter(p => !p.demo) : [];
+  const all = [...new Set(refs.flatMap(p => p.sizes.filter(x => x[1]).map(x => x[0])))];
+  if(refs.length < 4 || all.length < 2){ box.innerHTML = ''; return; }
+  const order = ['XS','S','M','L','XL','XXL'], rank = z => isNaN(z) ? order.indexOf(z) : +z;
+  all.sort((a,b) => rank(a) - rank(b));
+  const z = sizePick && sizePick.style === s.id ? sizePick.size : '', n = z ? refs.filter(p => inSize(p, z)).length : refs.length;
+  box.innerHTML = `<span class="sizef__label" id="sizefLabel">Tu talla</span><div class="sizef__opts" role="group" aria-labelledby="sizefLabel">`
+    + ['', ...all].map(x => `<button class="size ${x === z ? 'on' : ''}" data-fsize="${x}" aria-pressed="${x === z}">${x || 'Todas'}</button>`).join('')
+    + `</div><span class="sizef__n" role="status">${n} ${n === 1 ? 'modelo' : 'modelos'}${z ? ' en talla ' + z : ''}</span>`;
+}
+$('#sizeFilter').addEventListener('click', e => {
+  const b = e.target.closest('[data-fsize]'); if(!b) return;
+  const z = b.dataset.fsize, id = $('#sizeFilter').dataset.style;
+  showType(id, z);
+  const on = $('#sizeFilter .size.on'); if(on) on.focus({preventScroll:true});
+});
+function showType(t, z){
   const s = styleOf(t), type = s ? s.type : TYPES[t] ? t : '';
+  sizePick = s && z ? {style:s.id, size:z} : null;
+  $('#sizeFilter').dataset.style = s ? s.id : '';
+  sizeFilter(s);
   const acc = type === 'accesorios', accs = PRODUCTS.filter(p => p.type === 'accesorios');
   const accSecs = ACC_TYPES.flatMap(stylesIn);
   $('#gridNew').innerHTML = acc && ACC_ON ? accSecs.map(styleCard).join('') + accs.map(card).join('') : acc ? (accs.length ? accs.map(card).join('') : Array(4).fill(`
     <div class="card"><span class="card__media">${garment({icon:'g-acc',color:'#cfc9bf'})}</span>
     <span class="card__info"><span class="card__name">Próximamente</span></span></div>`).join(''))
-    : (() => { const list = s ? refsOf(t).map(card) : type ? stylesIn(t).map(styleCard) : t === 'todo' ? STYLES.filter(x => refsOf(x.id).length).map(styleCard) : news.map(card);
+    : (() => { const list = s ? refsOf(t).filter(p => !sizePick || inSize(p, sizePick.size)).map(card) : type ? stylesIn(t).map(styleCard) : t === 'todo' ? STYLES.filter(x => refsOf(x.id).length).map(styleCard) : news.map(card);
         return list.length ? list.join('') : `<div class="soon"><p>Estamos subiendo estas prendas. Mientras tanto, pregúntanos qué hay disponible.</p><a class="btn btn--dark" href="https://wa.me/${WA}?text=${encodeURIComponent('Hola, ¿qué tienen disponible en ' + (s ? s.name : TYPES[type] || 'la tienda') + '?')}" target="_blank" rel="noopener">Preguntar por WhatsApp</a></div>`; })();
   $('#catEyebrow').textContent = acc ? (ACC_ON || accs.length ? 'Complementa tu fit' : 'Próximamente') : s ? TYPES[type] : type ? 'Elige una sección' : t === 'todo' ? 'Todas las secciones' : 'Novedades';
   $('#catTitle').innerHTML = s ? s.name : type ? TYPES[type] : t === 'todo' ? 'Toda la<br>colección' : 'Lo nuevo<br>en tienda';
@@ -1424,9 +1454,10 @@ function eachPhoto(id, onPhoto){
 function openProduct(id){
   const p = byId(id), avail = p.sizes.filter(s => s[1]).map(s => s[0]);
   const single = avail.length === 1 && /^[uú]nica$/i.test(avail[0]);
+  const pre = z => single || (sizePick && sizePick.style === p.style && sizePick.size === z);
   const sizes = !avail.length ? '<p class="pdp__one">Agotada por ahora. Escríbenos y te avisamos si vuelve.</p>'
     : `<div class="pdp__label">${single ? 'Talla' : 'Tallas disponibles'}</div>
-       <div class="sizes">${avail.map(s => `<button class="size ${single?'on':''}" data-size="${s}" aria-pressed="${single}">${single ? 'Talla única' : s}</button>`).join('')}</div>
+       <div class="sizes">${avail.map(s => `<button class="size ${pre(s)?'on':''}" data-size="${s}" aria-pressed="${!!pre(s)}">${single ? 'Talla única' : s}</button>`).join('')}</div>
        ${single ? '<p class="pdp__one">Esta prenda viene en una sola talla.</p>' : ''}`;
   openModal(p.name, `<div class="pdp">
     <div class="gal one">
