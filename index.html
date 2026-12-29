@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LA HEINE STORE · Ropa urbana en Bogotá | Tienda oficial</title>
 <meta name="description" content="El mejor estilo urbano de Colombia. Oversize, baggy, bota recta, hoodies y más en San Andresito de la 38, Bogotá. Pago contraentrega.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LA HEINE STORE">
+<meta property="og:title" content="LA HEINE STORE · Ropa urbana en Bogotá">
+<meta property="og:description" content="Hoodies, chaquetas, camisetas y jeans. Pago contraentrega en toda Colombia.">
+<meta property="og:url" content="https://renzorsr.github.io/laheinecatalogo/">
+<meta property="og:image" content="https://renzorsr.github.io/laheinecatalogo/fotos/compartir.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
@@ -248,7 +257,7 @@
   .drawer__head h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase}
   .drawer__body{flex:1;overflow:auto;padding:8px 24px}
   .line{display:grid;grid-template-columns:72px 1fr auto;gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:center}
-  .line__img{aspect-ratio:4/5;background:var(--card);display:grid;place-items:center}
+  .line__img{position:relative;aspect-ratio:4/5;background:var(--card);display:grid;place-items:center}
   .line__img svg{width:70%;height:70%}
   .line__name{font-size:13px;font-weight:500}
   .line__meta{font-size:12px;color:var(--muted);margin-top:3px}
@@ -448,7 +457,7 @@
         <div class="mega" id="megaAcc"></div>
       </div>
       <a class="nav__link" id="navAccLink" href="#novedades" data-type="accesorios">Accesorios</a>
-      <a class="nav__link" href="#looks">Looks</a>
+      <a class="nav__link" id="navLooks" href="#looks">Looks</a>
     </nav>
     <a href="#" class="logo" aria-label="LA HEINE STORE, inicio">LA HEINE<small>STORE</small></a>
     <div class="nav__icons">
@@ -719,7 +728,8 @@ window.SHEET_REFS = null;
     sc.textContent = app.textContent; document.body.appendChild(sc); };
   try { const c = JSON.parse(localStorage.getItem('lhs-inv') || 'null'); if(c && Array.isArray(c.refs)) window.SHEET_REFS = c.refs; } catch(e) {}
   if(!SHEET_URL){ document.addEventListener('DOMContentLoaded', start); return; }
-  const ctrl = new AbortController(), t = setTimeout(() => { ctrl.abort(); }, 4000);
+  const ctrl = new AbortController(), t = setTimeout(() => { ctrl.abort(); }, 8000);
+  setTimeout(() => { document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', start) : start(); }, 1500); /* no dejar la tienda en blanco si la hoja demora: lo que llegue tarde se usa en la siguiente visita */
   fetch(SHEET_URL + '?inventario=1', {signal: ctrl.signal})
     .then(r => r.json())
     .then(d => { if(d && Array.isArray(d.refs)){ window.SHEET_REFS = d.refs; try { localStorage.setItem('lhs-inv', JSON.stringify({t: Date.now(), refs: d.refs})); } catch(e) {} } })
@@ -753,7 +763,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261230i';
+const FOTO_V = '20261230k';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -1183,15 +1193,8 @@ const BLOCKS = [
 ];
 /* Cuando haya accesorios, agrega aquí: {type:'accesorios', title:'Accesorios', icon:'g-acc', bg:'...'} y la foto bloque-accesorios.webp */
 
-/* Ilustraciones provisionales de la portada (se ven solo mientras no estén las fotos) */
-const u = (id,x,y,w,fill,extra='') => `<use href="#${id}" x="${x}" y="${y}" width="${w}" height="${w}" fill="${fill}" ${extra}/>`;
-const scene = (bg,inner) => `<svg class="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="1600" height="900" fill="${bg}"/>${inner}</svg>`;
-const HERO = [
-  scene('#8d7f6d', `<rect y="800" width="1600" height="100" fill="#6d6153"/><rect y="92" width="1600" height="12" fill="#26221d"/>` +
-    u('g-oversize',-60,70,520,'#26231f') + u('g-jacket',290,70,520,'#43566d') + u('g-hoodie',640,70,520,'#d3c8b6') + u('g-sheep',990,70,520,'#664a33') + u('g-oversize',1330,70,520,'#54604e')),
-  scene('#1f2c3d', u('g-baggy',-120,-60,1150,'#587597') + u('g-pants',620,-160,1250,'#34495f') + u('g-jorts',420,330,760,'#86a0bd')),
-  scene('#5a2f25', u('g-hoodie',330,20,940,'#d9cdb9') + u('g-sweat',-230,120,860,'#2b2421') + u('g-jacket',1010,110,840,'#8c5a3f')),
-];
+/* Portada: cuántas fotos portada-N hay */
+const HERO = [1, 2, 3];
 
 const LOOKS = [
   {title:'Oversize + Baggy', sub:'3 prendas', bg:'linear-gradient(160deg,#3a3f47,#15171a)', fig:'#ffffff', items:['oversize','baggy','hoodie-oversize']},
@@ -1294,7 +1297,10 @@ for (const [el, types] of Object.entries(MENU)) {
 /* Catálogo: '' = novedades, 'todo' = todas las secciones, un tipo (hoodies) o una sección (hoodie-oversize) */
 const realRefs = PRODUCTS.filter(p => !p.demo && p.style);
 /* Con 4 o más modelos reales, Novedades muestra solo prendas reales (sin "Ejemplo") */
-const news = realRefs.length >= 4 ? realRefs.slice(0,8) : [...new Set([...realRefs, ...['hoodie-boxyfit','baggy','oversize','chaqueta-algodon','jorts','doble-manga','recto','chaqueta-bomber'].map(id => refsOf(id)[0])])].slice(0,8);
+/* Para escoger lo que sale en "Lo nuevo en tienda", pon aquí hasta 8 ID, ej. ['cam-bf-003','chq-dn-001']. Vacío: las primeras 8 prendas de la lista */
+const NOVEDADES = [];
+const newsReal = [...new Set([...NOVEDADES.map(id => realRefs.find(p => p.id === id)).filter(p => p && inStock(p)), ...realRefs])];
+const news = realRefs.length >= 4 ? newsReal.slice(0,8) : [...new Set([...realRefs, ...['hoodie-boxyfit','baggy','oversize','chaqueta-algodon','jorts','doble-manga','recto','chaqueta-bomber'].map(id => refsOf(id)[0])])].slice(0,8);
 $('#countNew').textContent = realRefs.length || '';
 function showType(t){
   const s = styleOf(t), type = s ? s.type : TYPES[t] ? t : '';
@@ -1316,12 +1322,12 @@ showType('');
 $('#categorias').innerHTML = BLOCKS.map(b => `
   <a class="banner" href="#novedades" data-type="${b.type}">
     <div class="banner__bg" style="background:${b.bg}">
-      ${homePic('bloque-'+b.type, `<svg class="banner__fig" viewBox="0 0 100 100" aria-hidden="true"><use href="#${b.icon}" fill="#fff"/></svg>`)}
+      ${homePic('bloque-'+b.type, '')}
     </div>
     <div class="banner__txt"><h3>${b.title}</h3><span class="btn btn--light">Ver ${b.type === 'accesorios' ? 'accesorios' : 'colección'}</span></div>
   </a>`).join('');
 
-if(SOLO_REALES){ const t = new Image(); t.onerror = () => { $('#looks').hidden = true; }; t.src = `fotos/look-1.jpg?v=${FOTO_V}`; }
+if(SOLO_REALES){ const t = new Image(); $('#looks').hidden = $('#navLooks').hidden = true; t.onload = () => { $('#looks').hidden = $('#navLooks').hidden = false; }; t.src = `fotos/look-1.jpg?v=${FOTO_V}`; }
 $('#looks-grid').innerHTML = LOOKS.map((l,i) => `
   <button class="look" data-look="${i}" aria-label="Ver look ${l.title}">
     <span class="look__bg" style="background:${l.bg}">
@@ -1352,7 +1358,7 @@ function openVideo(id){
 /* ---------- portada que cambia ---------- */
 const PAUSE = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
 const PLAY  = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>';
-$('#slides').innerHTML = HERO.map((s,i) => `<div class="slide">${homePic('portada-'+(i+1), s, true, !i)}</div>`).join('');
+$('#slides').innerHTML = HERO.map((s,i) => `<div class="slide">${homePic('portada-'+(i+1), '', true, !i)}</div>`).join('');
 $('#dots').innerHTML = HERO.map((_,i) => `<button data-slide="${i}" aria-label="Ver foto ${i+1} de ${HERO.length}"><i></i></button>`).join('') + '<button class="hero__pause" id="pause"></button>';
 let slide = 0, timer = null;
 function goSlide(i, sweep = true){
@@ -1561,7 +1567,6 @@ function addToCart(id, size){
   const ex = cart.find(l => l.id === id && l.size === size);
   ex ? ex.qty++ : cart.push({id, size, qty:1});
   save();
-  toast(`${byId(id).name} · Talla ${size} agregada`);
 }
 function changeQty(i, d){ cart[i].qty += d; if(cart[i].qty <= 0) cart.splice(i,1); save(); }
 
@@ -1571,7 +1576,7 @@ function renderCart(){
   $('#cartBody').innerHTML = cart.map((l,i) => {
     const p = byId(l.id);
     return `<div class="line">
-      <div class="line__img">${garment(p,'')}</div>
+      <div class="line__img">${pic(p, 1)}</div>
       <div>
         <div class="line__name">${p.name}</div>
         <div class="line__meta">Talla ${l.size} · ${p.price ? fmt(p.price) : 'Precio por confirmar'}</div>
@@ -1711,13 +1716,17 @@ const SECTIONS = [
 ];
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 function search(q){
-  const words = norm(q).split(/\s+/).filter(Boolean).map(w => w.length > 3 ? w.replace(/s$/, '') : w);
-  const hit = text => words.every(w => norm(text).includes(w));
-  const secs = SECTIONS.filter(s => hit(s.name+' '+s.words));
-  const typeWords = {camisetas:'camiseta', hoodies:'hoodie buzo saco', chaquetas:'chaqueta', pantalones:'pantalon jean', sudaderas:'sudadera jogger', jorts:'jean short'};
-  const styles = words.length ? STYLES.filter(s => hit(`${s.name} ${s.words || ''} ${typeWords[s.type]}`)) : [];
-  const prods = words.length ? PRODUCTS.filter(p => !p.demo && hit(p.name)) : [];
-  const exact = s => words.length && norm(s.name).startsWith(words.join(' '));
+  /* Sin plural ni género (negra = negro, camisetas = camiseta); cada palabra debe empezar alguna palabra de la prenda. Las tallas cortas (S, 32) van exactas */
+  const root = w => w.length > 3 && !/\d/.test(w) ? w.replace(/s$/, '').replace(/[aoe]$/, '') : w;
+  let words = norm(q).split(/[^a-z0-9ñ-]+/).filter(w => w && !['de','del','la','el','en','con','para','y'].includes(w));
+  if(words.length > 1) words = words.filter(w => !/^tallas?$/.test(w));
+  words = words.map(root);
+  const hit = text => { const t = norm(text).split(/[^a-z0-9ñ-]+/).filter(Boolean); return words.every(w => t.some(x => w.length < 3 ? x === w : x.startsWith(w))); };
+  const secs = SECTIONS.filter(s => hit(s.name+' '+s.words) && !(/#(looks|esto-es)"/.test(s.attrs) && $(s.attrs.match(/#[a-z-]+/)[0]).hidden));
+  const typeWords = {camisetas:'camiseta camisa', hoodies:'hoodie buzo saco', chaquetas:'chaqueta', pantalones:'pantalon jean', sudaderas:'sudadera jogger', jorts:'jean short'};
+  const styles = words.length ? STYLES.filter(s => refsOf(s.id).some(inStock) && hit(`${s.name} ${s.words || ''} ${typeWords[s.type]}`)) : [];
+  const prods = words.length ? PRODUCTS.filter(p => { if(p.demo) return false; const s = styleOf(p.style) || {}; return hit(`${p.name} ${s.name || ''} ${s.words || ''} ${typeWords[p.type] || ''} ${p.sizes.filter(z => z[1]).map(z => z[0]).join(' ')}`); }) : [];
+  const exact = s => words.length && norm(s.name).startsWith(norm(q).trim());
   const secLink = s => `<a ${s.attrs}>${s.name}<small>Sección</small></a>`;
   const list = $('#searchList');
   list.classList.toggle('q', words.length > 0);
