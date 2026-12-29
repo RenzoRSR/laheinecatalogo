@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261229u';
+const FOTO_V = '20261229v';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -805,6 +805,8 @@ const STYLES = [
    desc:'Chaqueta boxy fit en algodón de 300 gramos, con capucha, cremallera completa y costuras en contraste en el pecho y los bolsillos.'},
   {id:'chaqueta-denim', type:'chaquetas', name:'Chaqueta Denim', icon:'g-jacket', colors:['#4c6483','#22252b','#8ba0b8'], sizes:T('L-XL'), words:'jean',
    desc:'Chaqueta boxy fit en denim: corta, amplia de hombros y con actitud de calle. Va con todo el clóset.'},
+  {id:'chaqueta-bomber-denim', type:'chaquetas', name:'Chaqueta Bomber Denim', icon:'g-bomber', colors:['#2e2f34','#7d7f84','#55575c'], sizes:T('S','M','L'), words:'bomber boomber jean denim',
+   desc:'Chaqueta bomber en denim de corte boxy fit: cremallera, cuello camisero y resorte en puños y cintura.'},
   {id:'chaqueta-cuerina', type:'chaquetas', name:'Chaqueta en Cuerina', icon:'g-jacket', colors:['#1b1a1a','#4a2f25','#6b5a48'], sizes:T('S','M','L'), words:'cuero',
    desc:'Chaqueta en cuerina para subirle el nivel a cualquier outfit, de día o de noche.'},
   {id:'chaqueta-bomber', type:'chaquetas', name:'Chaqueta Bomber', icon:'g-bomber', colors:['#4d5640','#222226','#6a4a3c'], sizes:T('S','M','L'), words:'boomber',
@@ -1069,6 +1071,10 @@ const CODE_REFS = [
    desc:'Chaqueta boxy fit en denim de manga corta: corta, amplia de hombros y con botones al frente. Lavado gris con Respect the Code bordado en negro en el bolsillo y en grande en la espalda.'},
   {id:'chq-dn-007', style:'chaqueta-denim', name:'Chaqueta Denim 007 · Clásica Negra · Manga Corta', color:'#1e1f22', price:169900, tag:'Nuevo', sizes:T('L-XL'),
    desc:'Chaqueta boxy fit en denim de manga corta: corta, amplia de hombros y con botones al frente. Denim negro con costuras café y botones cobre, estilo clásico de bolsillos al pecho.'},
+  {id:'chq-bm-001', style:'chaqueta-bomber-denim', name:'Chaqueta Bomber Denim 001 · Negra', color:'#2e2f34', price:199900, tag:'Nuevo', sizes:T('S','M','L'),
+   desc:'Chaqueta bomber en denim de corte boxy fit: cremallera completa, cuello camisero, bolsillos laterales y resorte en puños y cintura. Lavado negro deslavado.'},
+  {id:'chq-bm-002', style:'chaqueta-bomber-denim', name:'Chaqueta Bomber Denim 002 · Gris Claro', color:'#7d7f84', price:199900, tag:'Nuevo', sizes:T('S','M','L'),
+   desc:'Chaqueta bomber en denim de corte boxy fit: cremallera completa, cuello camisero, bolsillos laterales y resorte en puños y cintura. Lavado gris claro.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
