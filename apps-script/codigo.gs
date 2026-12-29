@@ -31,10 +31,10 @@ const ZONA = 'America/Bogota';
 const ESTADOS = ['Por confirmar', 'Confirmado', 'Despachado', 'Entregado', 'Cancelado'];
 const CANALES = ['Web', 'TikTok', 'Tienda', 'Instagram', 'WhatsApp'];
 const TALLAS = ['28', '30', '32', '34', '36', '38', '40', 'S', 'M', 'L', 'XL', 'Única'];
-const CORTES = ['barrel', 'bordado', 'recto', 'wide-leg', 'baggy', 'super-baggy', 'sudadera-baggy', 'jorts',
+const CORTES = ['barrel', 'bordado', 'recto', 'wide-leg', 'baggy', 'super-baggy', 'sudadera-baggy', 'sudadera-oversize', 'jorts',
   'oversize', 'acid-wash', 'boxy-fit', 'basica-terry', 'doble-manga',
   'hoodie-boxyfit', 'hoodie-oversize', 'hoodie-acidwash', 'hoodie-mediacremallera', 'ovejero',
-  'chaqueta-algodon', 'chaqueta-denim', 'chaqueta-cuerina', 'chaqueta-bomber', 'accesorios'];
+  'chaqueta-algodon', 'chaqueta-denim', 'chaqueta-cuerina', 'chaqueta-bomber', 'topos', 'cadenas', 'anillos', 'pulseras', 'gorras', 'accesorios'];
 
 const INV_COLS = ['ID (fotos)', 'Corte', 'Nombre', 'Precio', 'Descripción', 'Color (código)', 'Etiqueta', 'Activo', ...TALLAS, 'Total'];
 const INV_T0 = 9; // columna donde empiezan las tallas
