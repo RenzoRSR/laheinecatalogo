@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261229p';
+const FOTO_V = '20261229q';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -801,6 +801,8 @@ const STYLES = [
 
   {id:'chaqueta-algodon', type:'chaquetas', name:'Chaqueta Boxy Fit', icon:'g-jacket', colors:['#55565c','#2a2a2c','#8d8577'], sizes:T('L-XL'), words:'boxyfit',
    desc:'Chaqueta en algodón de corte boxy: recta, más corta y amplia de hombros. Pensada para usar en capas.'},
+  {id:'chaqueta-costura', type:'chaquetas', name:'Chaqueta Boxy Fit Costura', icon:'g-jacket', colors:['#1d1d1f','#efeadf','#8d8a84'], sizes:T('L-XL'), words:'boxyfit costuras',
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos.'},
   {id:'chaqueta-denim', type:'chaquetas', name:'Chaqueta Denim', icon:'g-jacket', colors:['#4c6483','#22252b','#8ba0b8'], sizes:T('S','M','L'), words:'jean',
    desc:'La chaqueta de jean de siempre, con actitud de calle. Va con todo el clóset.'},
   {id:'chaqueta-cuerina', type:'chaquetas', name:'Chaqueta en Cuerina', icon:'g-jacket', colors:['#1b1a1a','#4a2f25','#6b5a48'], sizes:T('S','M','L'), words:'cuero',
@@ -1033,6 +1035,24 @@ const CODE_REFS = [
    desc:'Chaqueta boxy fit con capucha y cremallera completa: corta, amplia de hombros y en algodón perchado. Estampado blanco pequeño en el pecho y texto Always Ascending con estrellas en la espalda.'},
   {id:'chq-bf-009', style:'chaqueta-algodon', name:'Chaqueta Boxy Fit 009 · Purpose Rosada', color:'#f1b6c8', price:164900, tag:'Nuevo', sizes:T('L-XL'),
    desc:'Chaqueta boxy fit con capucha y cremallera completa: corta, amplia de hombros y en algodón perchado. Estampado Purpose con estrellas en amarillo al costado del pecho y en grande en la espalda.'},
+  {id:'chq-bf-010', style:'chaqueta-algodon', name:'Chaqueta Boxy Fit 010 · Purpose Parche Rosada', color:'#e8a9b8', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa: corta, amplia de hombros y en algodón perchado. Letras Purpose y estrella en parche deshilachado del mismo tono en el pecho, con cordón para ajustar abajo.'},
+  {id:'chq-bf-011', style:'chaqueta-algodon', name:'Chaqueta Boxy Fit 011 · Purpose Parche Morada', color:'#3b3a8f', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa: corta, amplia de hombros y en algodón perchado. Letras Purpose y estrella en parche deshilachado del mismo tono en el pecho, con cordón para ajustar abajo.'},
+  {id:'chq-cs-001', style:'chaqueta-costura', name:'Chaqueta Costura 001 · White Mocca Diablos Negra', color:'#1d1d1f', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Parche White Mocca en el bolsillo, diseño blanco en las mangas y White Mocca con diablos rojos en la espalda.'},
+  {id:'chq-cs-002', style:'chaqueta-costura', name:'Chaqueta Costura 002 · WHMC X Negra', color:'#1d1d1f', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Logo pequeño en el bolsillo, diseño blanco en las mangas y letras WHMC cruzadas por una X en la espalda.'},
+  {id:'chq-cs-003', style:'chaqueta-costura', name:'Chaqueta Costura 003 · WHMC Cuernos Negra', color:'#1d1d1f', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Logo pequeño en el bolsillo, diseño blanco en las mangas y WHMC con cuernos en la espalda.'},
+  {id:'chq-cs-004', style:'chaqueta-costura', name:'Chaqueta Costura 004 · Tribal Negra', color:'#1d1d1f', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Logo pequeño en el bolsillo, diseño tribal blanco en las mangas y un gran tribal blanco en la espalda.'},
+  {id:'chq-cs-005', style:'chaqueta-costura', name:'Chaqueta Costura 005 · Tribal Azul Crema', color:'#efeadf', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Diseño negro pequeño en el bolsillo y un gran tribal azul en la espalda.'},
+  {id:'chq-cs-006', style:'chaqueta-costura', name:'Chaqueta Costura 006 · WHMC Garras Crema', color:'#efeadf', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Logo pequeño en el bolsillo, diseño negro en las mangas y WHMC con garras en la espalda.'},
+  {id:'chq-cs-007', style:'chaqueta-costura', name:'Chaqueta Costura 007 · WHMC Cruz Verde Crema', color:'#efeadf', price:164900, tag:'Nuevo', sizes:T('L-XL'),
+   desc:'Chaqueta boxy fit con capucha y cremallera completa, con costuras en contraste en el pecho y los bolsillos. Logo en el bolsillo, diseño verde en las mangas y letras WHMC repetidas con una cruz en la espalda.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
