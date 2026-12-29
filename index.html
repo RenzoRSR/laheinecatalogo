@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261230a';
+const FOTO_V = '20261230b';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -779,7 +779,7 @@ const STYLES = [
    desc:'Camiseta básica de corte oversize, sin estampado: hombro caído y silueta suelta. Combina con todo lo que ya tienes.'},
   {id:'acid-wash', type:'camisetas', name:'Camiseta Acid Wash', icon:'g-oversize', colors:['#6d6a66','#4d5560','#7c6a5c'], sizes:T('S','M','L'),
    desc:'Camiseta con efecto de lavado ácido y apariencia desgastada. Es la pieza que resalta en un outfit sencillo.'},
-  {id:'boxy-fit', type:'camisetas', name:'Camiseta Boxy Fit 240 g', icon:'g-tee', colors:['#bdb5a5','#26262a','#7a3b3b'], sizes:T('S','M','L'), words:'boxyfit estampada 240',
+  {id:'boxy-fit', type:'camisetas', name:'Camiseta Boxy Fit 240 g', icon:'g-tee', colors:['#bdb5a5','#26262a','#7a3b3b'], sizes:T('Única'), words:'boxyfit estampada 240',
    desc:'Camiseta estampada de corte boxy en algodón de 240 gramos: ancha de cuerpo, más corta y recta abajo. Queda bien por fuera de jeans y baggys.'},
   {id:'boxy-fit-burda', type:'camisetas', name:'Camiseta Boxy Fit Tela Burda', icon:'g-tee', colors:['#6e6f72','#3a3a3d','#9a9a9c'], sizes:T('Única'), words:'boxyfit estampada burda gruesa',
    desc:'Camiseta estampada de corte boxy en tela burda, gruesa y con caída: ancha de cuerpo, más corta y con cuello de borde crudo.'},
@@ -1097,6 +1097,30 @@ const CODE_REFS = [
    desc:'Camiseta boxy fit en tela burda, gruesa y con caída, con costuras a la vista y cuello de borde crudo. Logo WHMC pequeño al frente. Tribal blanco en forma de alas en la espalda.'},
   {id:'cam-tb-009', style:'boxy-fit-burda', name:'Camiseta Boxy Fit Tela Burda 009 · White Mocca Espinas', color:'#6e6f72', price:119900, tag:'Nuevo', sizes:T('Única'),
    desc:'Camiseta boxy fit en tela burda, gruesa y con caída, con costuras a la vista y cuello de borde crudo. Logo WHMC pequeño al frente. White Mocca en letras con espinas en la espalda.'},
+  {id:'cam-bf-001', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 001 · WHMC X Negra', color:'#1d1d1f', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. Letras WHMC cruzadas por una X en blanco en la espalda.'},
+  {id:'cam-bf-002', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 002 · White Mocca Caligrafía Negra', color:'#1d1d1f', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. White Mocca en caligrafía al frente y repetido en la espalda.'},
+  {id:'cam-bf-003', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 003 · WHMC Tribal Rojo Negra', color:'#1d1d1f', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. WHMC con tribal rojo pequeño al frente y en grande en la espalda.'},
+  {id:'cam-bf-004', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 004 · White Mocca Estrellas Negra', color:'#1d1d1f', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo con estrellas al frente y White Mocca en caligrafía con estrellas en la espalda.'},
+  {id:'cam-bf-005', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 005 · WHMC Gótico Rojo Negra', color:'#1d1d1f', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. WHMC gótico con tribal rojo pequeño al frente y en grande en la espalda.'},
+  {id:'cam-bf-006', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 006 · White Mocca Estrellas Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo con estrellas al frente y White Mocca en caligrafía con estrellas negras en la espalda.'},
+  {id:'cam-bf-007', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 007 · Tribal Insecto Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. Tribal negro en forma de insecto en la espalda.'},
+  {id:'cam-bf-008', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 008 · Tribal Dragón Azul Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. Tribal azul en forma de dragón en la espalda.'},
+  {id:'cam-bf-009', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 009 · WHMC Morado Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. WHMC gótico en morado en la espalda.'},
+  {id:'cam-bf-010', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 010 · Tribal Alas Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. Tribal negro en forma de alas en la espalda.'},
+  {id:'cam-bf-011', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 011 · Tribal Marco Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. Tribal negro en forma de marco en la espalda.'},
+  {id:'cam-bf-012', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 012 · WHMC Destellos Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. WHMC con destellos en negro en la espalda.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
