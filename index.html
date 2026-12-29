@@ -749,7 +749,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261229m';
+const FOTO_V = '20261229n';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -788,6 +788,8 @@ const STYLES = [
    desc:'Hoodie de corte boxy: ancho de cuerpo, más corto y con capota. Se luce con pantalón ancho.'},
   {id:'hoodie-boxyfit-negro', type:'hoodies', name:'Hoodie Boxy Fit Negro', icon:'g-hoodie', colors:['#1d1d1f','#3a3a3d','#5b4a7d'], sizes:T('Única'), words:'boxyfit negro',
    desc:'Hoodie de corte boxy en negro: ancho de cuerpo, más corto y con capota. Se luce con pantalón ancho.'},
+  {id:'hoodie-boxyfit-blanco', type:'hoodies', name:'Hoodie Boxy Fit Blanco', icon:'g-hoodie', colors:['#f2efe8','#c9c4ba','#3b4f8a'], sizes:T('Única'), words:'boxyfit blanco',
+   desc:'Hoodie de corte boxy en blanco: ancho de cuerpo, más corto y con capota. Se luce con pantalón ancho.'},
   {id:'hoodie-oversize', type:'hoodies', name:'Hoodie Oversize', icon:'g-hoodie', colors:['#2a2a2a','#8a7a66','#4b5a4c'], sizes:T('S','M','L'), basic:true,
    desc:'Hoodie de corte oversize con capota. Cómodo, suelto y fácil de llevar con baggy o sudadera.'},
   {id:'hoodie-acidwash', type:'hoodies', name:'Hoodie Boxy Fit Acid Wash', icon:'g-hoodie', colors:['#66666a','#59677a','#806d60'], sizes:T('S','M','L'), words:'acidwash',
@@ -1003,6 +1005,16 @@ const CODE_REFS = [
    desc:'Hoodie boxy fit negro: corto y de hombro caído, con capucha y bolsillo canguro. Logo pequeño al frente, diseño blanco en las mangas y un ciempiés con arabescos en la espalda.'},
   {id:'hoodie-ng-007', style:'hoodie-boxyfit-negro', name:'Boxy Fit Negro 007 · WHMC X Morada', color:'#1d1d1f', price:159900, tag:'Nuevo', sizes:T('Única'),
    desc:'Hoodie boxy fit negro: corto y de hombro caído, con capucha y bolsillo canguro. Logo WHMC metal al frente, picos blancos en las mangas y letras WHMC cruzadas por una X morada en la espalda.'},
+  {id:'hoodie-bl-001', style:'hoodie-boxyfit-blanco', name:'Boxy Fit Blanco 001 · Tribal Azul', color:'#f2efe8', price:159900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Hoodie boxy fit blanco: corto y de hombro caído, con capucha y bolsillo canguro. Logo pequeño negro al frente y un gran diseño tribal azul en la espalda.'},
+  {id:'hoodie-bl-002', style:'hoodie-boxyfit-blanco', name:'Boxy Fit Blanco 002 · WHMC Espectro Rojo', color:'#f2efe8', price:159900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Hoodie boxy fit blanco: corto y de hombro caído, con capucha y bolsillo canguro. Logo pequeño al frente, diseño negro en las mangas y WHMC en rojo oscuro con arabescos en la espalda.'},
+  {id:'hoodie-bl-003', style:'hoodie-boxyfit-blanco', name:'Boxy Fit Blanco 003 · WHMC Estrellas', color:'#f2efe8', price:159900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Hoodie boxy fit blanco: corto y de hombro caído, con capucha y bolsillo canguro. Logo pequeño al frente, picos negros en las mangas y letras WHMC con estrellas en la espalda.'},
+  {id:'hoodie-bl-004', style:'hoodie-boxyfit-blanco', name:'Boxy Fit Blanco 004 · WHMC Espinas', color:'#f2efe8', price:159900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Hoodie boxy fit blanco: corto y de hombro caído, con capucha y bolsillo canguro. Logo pequeño al frente, diseño de espinas en las mangas y WHMC gótico en gris en la espalda.'},
+  {id:'hoodie-bl-005', style:'hoodie-boxyfit-blanco', name:'Boxy Fit Blanco 005 · WHMC Sol', color:'#f2efe8', price:159900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Hoodie boxy fit blanco: corto y de hombro caído, con capucha y bolsillo canguro. Logo WHMC con rayos al frente, diseño tribal negro en las mangas y el mismo logo en grande en la espalda.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
