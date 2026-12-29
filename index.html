@@ -773,12 +773,14 @@ const MENU = {megaSup:['camisetas','hoodies','chaquetas'], megaInf:['pantalones'
 const ACC_TYPES = MENU.megaAcc, ACC_PREVIEW = /[?&]vista=accesorios/.test(location.search);
 
 const STYLES = [
-  {id:'oversize', type:'camisetas', name:'Camiseta Oversize', icon:'g-oversize', colors:['#1d1d1d','#8b8478','#54604e'], sizes:T('S','M','L'), basic:true,
-   desc:'Camiseta de corte oversize: hombro caído y silueta suelta. Va igual de bien con baggy, jorts o bota recta.'},
+  {id:'oversize', type:'camisetas', name:'Camiseta Oversize Estampada', icon:'g-oversize', colors:['#1d1d1d','#8b8478','#54604e'], sizes:T('S','M','L'), words:'oversize estampada',
+   desc:'Camiseta estampada de corte oversize: hombro caído y silueta suelta. Va igual de bien con baggy, jorts o bota recta.'},
+  {id:'oversize-basica', type:'camisetas', name:'Camiseta Oversize Básica', icon:'g-oversize', colors:['#1d1d1d','#efece4','#8b8478'], sizes:T('S','M','L'), basic:true, words:'oversize basica lisa',
+   desc:'Camiseta básica de corte oversize, sin estampado: hombro caído y silueta suelta. Combina con todo lo que ya tienes.'},
   {id:'acid-wash', type:'camisetas', name:'Camiseta Acid Wash', icon:'g-oversize', colors:['#6d6a66','#4d5560','#7c6a5c'], sizes:T('S','M','L'),
    desc:'Camiseta con efecto de lavado ácido y apariencia desgastada. Es la pieza que resalta en un outfit sencillo.'},
-  {id:'boxy-fit', type:'camisetas', name:'Camiseta Boxy Fit', icon:'g-tee', colors:['#bdb5a5','#26262a','#7a3b3b'], sizes:T('S','M','L'), basic:true,
-   desc:'Camiseta de corte boxy: ancha de cuerpo y recta abajo. Queda bien por fuera de jeans y baggys.'},
+  {id:'boxy-fit', type:'camisetas', name:'Camiseta Boxy Fit', icon:'g-tee', colors:['#bdb5a5','#26262a','#7a3b3b'], sizes:T('S','M','L'), words:'boxyfit estampada',
+   desc:'Camiseta estampada de corte boxy: ancha de cuerpo, más corta y recta abajo. Queda bien por fuera de jeans y baggys.'},
   {id:'basica-terry', type:'camisetas', name:'Camiseta Básica', icon:'g-tee', colors:['#a0978a','#2c2c2c','#5d6b7a'], sizes:T('S','M','L'), basic:true,
    desc:'Camiseta básica para usar sola o debajo de una chaqueta. Combina con todo lo que ya tienes.'},
   {id:'doble-manga', type:'camisetas', name:'Camiseta Doble Manga', icon:'g-double', colors:['#26262a','#7d7569','#4a5a70'], sizes:T('S','M','L'), words:'doblemanga manga larga',
