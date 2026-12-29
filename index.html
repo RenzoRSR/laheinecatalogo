@@ -770,7 +770,7 @@ window.SHEET_REFS = null;
    ========================================================= */
 const WA = '573004514469';
 /* Cambia este número cuando reemplaces fotos con el mismo nombre, para que los celulares no muestren las viejas */
-const FOTO_V = '20261230m';
+const FOTO_V = '20261230n';
 /* true: solo se muestran prendas reales (sin "Ejemplo"); las secciones vacías dicen "Próximamente" y se esconden Shop the look y Esto es La Heine hasta que tengan fotos */
 const SOLO_REALES = true;
 
@@ -804,10 +804,10 @@ const STYLES = [
    desc:'Camiseta estampada de corte boxy en algodón de 240 gramos: ancha de cuerpo, más corta y recta abajo. Queda bien por fuera de jeans y baggys.'},
   {id:'boxy-fit-burda', type:'camisetas', name:'Camiseta Boxy Fit Tela Burda', icon:'g-tee', colors:['#6e6f72','#3a3a3d','#9a9a9c'], sizes:T('Única'), words:'boxyfit estampada burda gruesa',
    desc:'Camiseta estampada de corte boxy en tela burda, gruesa y con caída: ancha de cuerpo, más corta y con cuello de borde crudo.'},
+  {id:'doble-manga', type:'camisetas', name:'Camiseta Boxy Fit Doble Manga', icon:'g-double', colors:['#26262a','#efece4','#4b2f7a'], sizes:T('Única'), words:'boxyfit doblemanga manga larga estampada 240',
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos: la manga corta cae sobre una manga larga estampada. Ancha de cuerpo, más corta y recta abajo.'},
   {id:'basica-terry', type:'camisetas', name:'Camiseta Básica', icon:'g-tee', colors:['#a0978a','#2c2c2c','#5d6b7a'], sizes:T('S','M','L'), basic:true,
    desc:'Camiseta básica para usar sola o debajo de una chaqueta. Combina con todo lo que ya tienes.'},
-  {id:'doble-manga', type:'camisetas', name:'Camiseta Doble Manga', icon:'g-double', colors:['#26262a','#7d7569','#4a5a70'], sizes:T('S','M','L'), words:'doblemanga manga larga',
-   desc:'Dos capas en una sola prenda: manga corta encima de manga larga. El outfit ya viene armado.'},
 
   {id:'hoodie-boxyfit', type:'hoodies', name:'Hoodie Boxy Fit Rojo', icon:'g-hoodie', colors:['#c99aa6','#3a3a3d','#8d8a84'], sizes:T('Única'), words:'boxyfit',
    desc:'Hoodie de corte boxy: ancho de cuerpo, más corto y con capota. Se luce con pantalón ancho.'},
@@ -1148,6 +1148,22 @@ const CODE_REFS = [
    desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. Tribal negro en forma de marco en la espalda.'},
   {id:'cam-bf-012', style:'boxy-fit', name:'Camiseta Boxy Fit 240 g 012 · WHMC Destellos Blanca', color:'#f2f2f0', price:89900, tag:'Nuevo', sizes:T('Única'),
    desc:'Camiseta boxy fit en algodón de 240 gramos, con costuras en contraste. Logo WHMC pequeño al frente. WHMC con destellos en negro en la espalda.'},
+  {id:'cam-dm-001', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 001 · White Mocca Estrellas Negra', color:'#1d1d1f', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Negra con la manga larga blanca, estrellas en las mangas y White Mocca pequeño al frente. En la espalda, White Mocca en letra cursiva rodeado de estrellas.'},
+  {id:'cam-dm-002', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 002 · WHMC Gótico Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Blanca con la manga larga negra, tribales en las mangas y WHMC pequeño al frente. En la espalda, WHMC en letras góticas negras.'},
+  {id:'cam-dm-003', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 003 · Tribal Alas Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Blanca con la manga larga negra, tribales en las mangas y WHMC pequeño al frente. En la espalda, un tribal negro en forma de alas.'},
+  {id:'cam-dm-004', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 004 · Tribal Espinas Doble Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Blanca con la manga larga negra, tribales en las mangas y WHMC pequeño al frente. En la espalda, dos tribales de espinas, uno sobre otro.'},
+  {id:'cam-dm-005', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 005 · White Mocca Espinas Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Blanca con la manga larga negra, tribales en las mangas y WHMC pequeño al frente. En la espalda, White Mocca en letras negras con espinas.'},
+  {id:'cam-dm-006', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 006 · WHMC Sol Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Blanca con la manga larga negra, tribales en las mangas y White Mocca en círculo al frente. En la espalda, WHMC con picos en forma de sol.'},
+  {id:'cam-dm-007', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 007 · White Mocca Espinas Morado Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Blanca con la manga larga negra, tribales morados en las mangas y WHMC pequeño al frente. En la espalda, White Mocca en letras moradas con espinas.'},
+  {id:'cam-dm-008', style:'doble-manga', name:'Camiseta Boxy Fit Doble Manga 008 · Tribal Cruz Blanca', color:'#f2efe8', price:114900, tag:'Nuevo', sizes:T('Única'),
+   desc:'Camiseta boxy fit de doble manga en algodón de 240 gramos. Toda blanca, con tribales negros en las mangas y una X tribal al frente. En la espalda, una cruz tribal negra.'},
   {id:'sudadera-negro', style:'sudadera-oversize', name:'Sudadera 001 · Negro', color:'#1c1c1e', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
    desc:'Sudadera oversize en negro. Pretina elástica ancha, bolsillos laterales y bota recta y amplia con caída larga.'},
   {id:'sudadera-gris', style:'sudadera-oversize', name:'Sudadera 002 · Gris', color:'#b5b5b3', price:80000, tag:'Nuevo', sizes:T('S','M','L','XL'),
